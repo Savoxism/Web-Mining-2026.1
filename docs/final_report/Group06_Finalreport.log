@@ -1,9 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.16)  25 NOV 2026 23:37
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.16)  8 DEC 2026 14:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**Group06_FinalReport.tex
-(./Group06_FinalReport.tex
+**Group06_Finalreport.tex
+(./Group06_Finalreport.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
@@ -868,29 +868,31 @@ File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmar
 ks.code.tex
 File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (./results.tex) (./data.tex) (./Group06_FinalReport.aux)
-\openout1 = `Group06_FinalReport.aux'.
+)))
+Package hyperref Info: Option `colorlinks' set `true' on input line 51.
+ (./results.tex) (./data.tex) (./Group06_Finalreport.aux)
+\openout1 = `Group06_Finalreport.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 49.
-LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
 
 Package fontspec Info: 
 (fontspec)             Adjusting the maths setup (use [no-math] to avoid
@@ -898,113 +900,105 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup9
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 49.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 49.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 49.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 49.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 49.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 49.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 49.
-LaTeX Font Info:    Redeclaring math accent \check on input line 49.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 49.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 49.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 49.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 49.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 49.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 63.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 63.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 63.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 63.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 63.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 63.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 63.
+LaTeX Font Info:    Redeclaring math accent \check on input line 63.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 63.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 63.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 63.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 63.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 63.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 49.
+(Font)              `operators' in the math version `normal' on input line 63.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/texgyretermes(0)/m/n on input line 4
-9.
+(Font)                  OT1/cmr/m/n --> TU/texgyretermes(0)/m/n on input line 6
+3.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 49.
+(Font)              `operators' in the math version `bold' on input line 63.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/texgyretermes(0)/m/n on input line 
-49.
+63.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/texgyretermes(0)/m/n --> TU/texgyretermes(0)/m/n on 
-input line 49.
+input line 63.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/texgyretermes(0)/m/it on input line
- 49.
+ 63.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/texgyretermes(0)/b/n on input line 
-49.
+63.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 49.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 63.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 49.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 63.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/texgyretermes(0)/m/n --> TU/texgyretermes(0)/b/n on 
-input line 49.
+input line 63.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/texgyretermes(0)/b/it on input lin
-e 49.
+e 63.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 49.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 63.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 49.
-Package hyperref Info: Link coloring OFF on input line 49.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 63.
+Package hyperref Info: Link coloring ON on input line 63.
 
-(./Group06_FinalReport.out) (./Group06_FinalReport.out)
+(./Group06_Finalreport.out) (./Group06_Finalreport.out)
 \@outlinefile=\write4
-\openout4 = `Group06_FinalReport.out'.
+\openout4 = `Group06_Finalreport.out'.
 
 
 Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 51.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 65.
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 51.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 65.
 
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (3.42795pt too wide) in paragraph at lines 86--87
- [][] 
- []
-
-Package pgfplots info on input line 93: Using 'lua backend=false' for axis: sta
-cked plots unsupported (yet).
-Package pgfplots info on input line 93: Using 'lua backend=false' for axis: x c
-oord trafo unsupported.
-
-Overfull \hbox (0.81287pt too wide) in paragraph at lines 100--101
- [][]
- []
-
-[1
+Package pgfplots info on input line 107: Using 'lua backend=false' for axis: st
+acked plots unsupported (yet).
+Package pgfplots info on input line 107: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+ [1
 
 ] [2]
-Package pgfplots info on input line 259: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 271: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-Package pgfplots info on input line 272: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 284: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
- [3]
-Package pgfplots info on input line 331: Using 'lua backend=false' for axis: xm
+
+[3]
+Package pgfplots info on input line 343: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
-Package pgfplots info on input line 331: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 343: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-Package pgfplots info on input line 344: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 356: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
  [4]
-Package pgfplots info on input line 385: Using 'lua backend=false' for axis: ym
+Package pgfplots info on input line 397: Using 'lua backend=false' for axis: ym
 ode=log unsupported (yet).
 
 NOTE: coordinate (1Y2.5e-2],0Y0.0e0]) has been dropped because it is unbounded 
@@ -1039,72 +1033,55 @@ NOTE: coordinate (1Y7.25e-1],0Y0.0e0]) has been dropped because it is unbounded
  (in y). (see also unbounded coords=jump). 
 NOTE: coordinate (1Y7.75e-1],0Y0.0e0]) has been dropped because it is unbounded
  (in y). (see also unbounded coords=jump). 
-Package pgfplots info on input line 399: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 411: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-
-Underfull \vbox (badness 4328) has occurred while \output is active []
-
- [5]
-Overfull \hbox (16.94708pt too wide) in paragraph at lines 467--481
- [][] 
- []
-
-
-Underfull \hbox (badness 1237) in paragraph at lines 500--505
+[5]
+Underfull \hbox (badness 1237) in paragraph at lines 513--518
 [][]\TU/texgyretermes(0)/b/n/10 Engineering. \TU/texgyretermes(0)/m/n/10 Traini
 ng uses Sentence-Transformers
  []
 
 [6]
-Package pgfplots info on input line 603: Using 'lua backend=false' for axis: xm
+Package pgfplots info on input line 593: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
 
 NOTE: coordinate (0Y0.0e0],1Y6.879e-1]) has been dropped because it is unbounde
 d (in x). (see also unbounded coords=jump). 
-Package pgfplots info on input line 608: Using 'lua backend=false' for axis: xm
+Package pgfplots info on input line 598: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
 NOTE: coordinate (0Y0.0e0],1Y2.283e-1]) has been dropped because it is unbounde
 d (in x). (see also unbounded coords=jump). 
-
-Overfull \hbox (3.22754pt too wide) in paragraph at lines 613--613
- [][] 
- []
-
-Package pgfplots info on input line 622: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 612: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+Package pgfplots info on input line 625: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
 
-Overfull \hbox (9.99222pt too wide) in paragraph at lines 627--627
+Overfull \hbox (0.70975pt too wide) in paragraph at lines 631--631
  [][] 
  []
 
-Package pgfplots info on input line 635: Using 'lua backend=false' for axis: x 
-coord trafo unsupported.
-
-Overfull \hbox (6.40068pt too wide) in paragraph at lines 641--641
- [][] 
- []
-
+[7]
 Package pgfplots info on input line 671: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-Package pgfplots info on input line 699: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 683: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-Package pgfplots info on input line 711: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 725: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-[7] (./Group06_FinalReport.bbl [8] [9]) [10] (./Group06_FinalReport.aux)
+ [8] (./Group06_Finalreport.bbl [9]) [10] (./Group06_Finalreport.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-Package rerunfilecheck Info: File `Group06_FinalReport.out' has not changed.
+Package rerunfilecheck Info: File `Group06_Finalreport.out' has not changed.
 (rerunfilecheck)             Checksum: F7B8AF90FC44E6F8A74C52CB6DCBCE2A;1366.
  ) 
 Here is how much of TeX's memory you used:
- 35349 strings out of 468168
- 856847 string characters out of 5432815
- 1532496 words of memory out of 5000000
- 63504 multiletter control sequences out of 15000+600000
+ 35351 strings out of 468168
+ 856882 string characters out of 5432815
+ 1478512 words of memory out of 5000000
+ 63506 multiletter control sequences out of 15000+600000
  638252 words of font info for 104 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  84i,22n,94p,1728b,2416s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Group06_FinalReport.pdf (10 pages).
+Output written on Group06_Finalreport.xdv (10 pages, 555980 bytes).

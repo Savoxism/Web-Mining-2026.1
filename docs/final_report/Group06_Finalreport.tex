@@ -1,5 +1,5 @@
 \documentclass{article} % For LaTeX2e
-% Compile with XeLaTeX (Vietnamese text):  latexmk -xelatex Group06_FinalReport.tex
+% Compile with XeLaTeX (Vietnamese text):  latexmk -xelatex Group06_Finalreport.tex
 \usepackage{iclr2027_conference}
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
@@ -16,7 +16,14 @@
 \usepackage{wrapfig}
 \usepackage{amsmath}
 \setlist{nosep, leftmargin=1.2em}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.8}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\raggedbottom
 \setlength{\floatsep}{16pt plus 3pt minus 2pt}
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{3pt}
@@ -36,14 +43,21 @@
   legend style={font=\scriptsize, draw=none, fill=none},
   axis line style={black!60}, tick style={black!60}, major grid style={black!12}, tick pos=left}}
 \newcommand{\cur}{_{\text{cur}}}
+% run-in paragraph headings with the same spacing as bold-led paragraphs elsewhere
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{0.1ex}{-1em}{\normalsize\bf}}
+\makeatother
+\definecolor{clink}{HTML}{1D4E89}
+\hypersetup{colorlinks=true, linkcolor=clink, citecolor=clink, urlcolor=clink}
 
 \input{results.tex}
 \input{data.tex}
 
 \title{LexGraph-VN: Temporal Vietnamese Legal \\ Question Answering}
-\author{Group 6 \\
-Supervisor: Nguyen Kiem Hieu \\
-Code: \url{https://github.com/Savoxism/Web-Mining-2026.1}}
+\author{Nguyễn Phú An, Phạm Chí Bằng, Nguyễn Thanh Lâm, Kiều Sơn Tùng \\
+\normalfont Group 6, School of ICT, Hanoi University of Science and Technology \\
+\normalfont Supervisor: Nguyen Kiem Hieu \\
+\normalfont Code: \url{https://github.com/Savoxism/Web-Mining-2026.1}}
 
 \iclrfinalcopy
 \begin{document}
@@ -67,7 +81,7 @@ same question at different dates and inspect the version history of every articl
 % ================================================================ Figure 1
 \begin{figure}[b]
 \centering
-\begin{minipage}[t]{0.645\linewidth}\centering\vspace{0pt}
+\begin{minipage}[t]{0.655\linewidth}\centering\vspace{0pt}
 \begin{tikzpicture}[font=\footnotesize,
   q/.style={draw=cblue, fill=cblue!8, rounded corners=3pt, inner sep=4pt, text width=7.9cm, align=left},
   ans/.style={draw, rounded corners=3pt, inner sep=3pt, text width=2.5cm, align=left, minimum height=1.45cm},
@@ -85,9 +99,9 @@ same question at different dates and inspect the version history of every articl
 \foreach \n/\x in {a1/1.35, a2/4.2, a3/7.05} { \draw[densely dotted, black!50] (\x,0.84) -- (\n.north); }
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.335\linewidth}\raggedleft\vspace{0pt}
+\begin{minipage}[t]{0.325\linewidth}\raggedleft\vspace{0pt}
 \begin{tikzpicture}
-\begin{axis}[lexstyle, ybar stacked, scale only axis, width=3.35cm, height=3.25cm, bar width=17pt, ymin=0, ymax=100,
+\begin{axis}[lexstyle, ybar stacked, scale only axis, width=3.0cm, height=3.25cm, bar width=17pt, ymin=0, ymax=100,
   symbolic x coords={pd,qa}, xtick=data, xticklabels={Portal docs,QA passages},
   yticklabel={\pgfmathprintnumber{\tick}\%}, enlarge x limits=0.55, area legend,
   legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}, ymajorgrids]
@@ -137,8 +151,6 @@ that asks each question before and after its law changed, and an LLM-judged answ
 We ask three research questions. \textbf{RQ1}: how often are retrieved articles outdated, and how much do validity
 signals fix it? \textbf{RQ2}: which relation types matter for finding the current law? \textbf{RQ3}: can a small
 self-hosted LLM cite correctly and explain changes?
-
-
 
 \textbf{Related work.} Retrieval-augmented generation~\citep{lewis2020rag} grounds an LLM on retrieved passages; dense
 retrievers~\citep{karpukhin2020dpr,reimers2019sbert} and multilingual embedders such as BGE-M3~\citep{chen2024bgem3}
@@ -264,7 +276,7 @@ embeddings are computed. One run on the November 2026 sitemap added \LiveNewDocs
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[lexstyle, ybar=1pt, width=6.0cm, height=3.7cm, bar width=8pt, ymin=0, ymax=1.18, ytick={0,0.5,1},
+\begin{axis}[lexstyle, ybar=1pt, width=6.0cm, height=3.7cm, bar width=8pt, ymin=0, ymax=1.32, ytick={0,0.5,1},
   symbolic x coords/.expanded={\RelSyms}, xticklabels={any type, based on, succession, {replaces/\\repeals}}, xtick=data,
   xticklabel style={align=center, font=\scriptsize},
   ymajorgrids, enlarge x limits=0.15, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}, area legend,
@@ -324,9 +336,9 @@ drive the version history of the demo.
 \centering
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[lexstyle, xbar, width=5.6cm, height=3.6cm, bar width=5pt, xmode=log, xmin=50, xmax=8e6,
+\begin{axis}[lexstyle, xbar, width=5.6cm, height=3.6cm, bar width=5pt, xmode=log, xmin=50, xmax=8e6, xminorticks=false,
   ytick=data, symbolic y coords/.expanded={\KgEdgeSyms}, yticklabels/.expanded={\KgEdgeLabels}, y dir=reverse,
-  xmajorgrids, enlarge y limits=0.07, xlabel={edges (log scale)},
+  xmajorgrids, enlarge y limits=0.12, xlabel={edges (log scale)},
   nodes near coords={\pgfmathprintnumber[fixed, precision=0, 1000 sep={\text{,}}]{\pgfplotspointmeta}},
   nodes near coords style={font=\tiny, anchor=west}, point meta=rawx]
 \addplot[fill=cblue!60, draw=none] coordinates {\KgEdgeCoords};
@@ -464,6 +476,7 @@ The cross-encoder is trained with binary cross-entropy on (question, passage) pa
 seed 42, best checkpoint on validation.}
 \label{tab:train}
 \small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lll}
 \toprule
 & \textbf{Bi-encoder} & \textbf{Cross-encoder} \\
@@ -518,33 +531,26 @@ subscript ``cur'') and the share of outdated results
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Retrieval} (11,885 test questions). \emph{Left:} retrieval only on the QA corpus (68,663 passages).
-\emph{Right:} the extended corpus used by the system (185,216 chunks, also holding the successor articles).}
+\caption{\textbf{Retrieval} (11,885 test questions). \emph{QA corpus:} retrieval only over the 68,663 QA passages.
+\emph{System corpus:} the extended corpus the system searches (185,216 chunks, also holding the successor articles).}
 \label{tab:retrieval}
 \small
-\begin{minipage}[t]{0.485\linewidth}\centering
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
 \toprule
-Method & MRR@10 & R@10 & R@100 \\
+& \multicolumn{3}{c}{QA corpus} & \multicolumn{3}{c}{System corpus} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & MRR@10 & R@10 & R@100 & MRR@10 & R@10 & R@100 \\
 \midrule
-\BaseRows
+BM25 (syllables) & 0.471 & 0.671 & 0.851 & -- & -- & -- \\
+BM25 (pyvi words) & 0.491 & 0.702 & 0.880 & -- & -- & -- \\
+vietnamese-bi-encoder & 0.557 & 0.759 & 0.903 & -- & -- & -- \\
+BGE-M3 (zero-shot) & 0.608 & 0.804 & 0.939 & \ResZsMrr & \ResZsRten & 0.900 \\
+\quad + BGE-Reranker & -- & -- & -- & \ResZsCeMrr & \ResZsCeRten & -- \\
+BGE-M3 (fine-tuned) & 0.725 & 0.909 & 0.985 & \ResFtMrr & \ResFtRten & 0.972 \\
+\quad \textbf{+ BGE-Reranker (fine-tuned)} & -- & -- & -- & \textbf{\ResFtCeMrr} & \textbf{\ResFtCeRten} & -- \\
 \bottomrule
-\end{tabular}}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.485\linewidth}\centering
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lccc}
-\toprule
-Method & MRR@10 & R@10 & R@100 \\
-\midrule
-BGE-M3 (zero-shot) & \ResZsMrr & \ResZsRten & 0.900 \\
-\quad + BGE-Reranker & \ResZsCeMrr & \ResZsCeRten & -- \\
-BGE-M3 (fine-tuned) & \ResFtMrr & \ResFtRten & 0.972 \\
-\quad \textbf{+ BGE-Reranker (FT)} & \textbf{\ResFtCeMrr} & \textbf{\ResFtCeRten} & -- \\
-\bottomrule
-\end{tabular}}
-\end{minipage}
+\end{tabular}
 \end{table}
 
 \paragraph{Fine-tuning pays off.}
@@ -553,8 +559,6 @@ for the best BM25, and fine-tuning lifts it to 0.725 (Table~\ref{tab:retrieval})
 extended corpus, which also holds the successor articles, so absolute numbers are lower there. Re-ranking matters as
 much as retrieval: the zero-shot reranker adds 0.085 MRR@10, and fine-tuning both models adds another 0.080, to
 \textbf{\ResFtCeMrr} MRR@10.
-
-
 
 \paragraph{RQ1: validity signals halve outdated results.}
 Without them, \ResStaleNoTimePct{} of the top-10 results are no longer in force; with the stale penalty and successor
@@ -579,31 +583,17 @@ System & MRR@10 & MRR@10$\cur$ & Stale@10 $\downarrow$ & T-MRR@10$\cur$ & T-Hit@
 \end{tabular}}
 \end{table}
 
-\subsection{Ablation studies}
-\label{sec:ablation}
-\paragraph{A moderate penalty is enough.}
-Stale@10 keeps falling as $\gamma$ grows (Figure~\ref{fig:results}a), but beyond $\gamma = 2$ the penalty also hides old
-articles that are still the best evidence for an unchanged clause, and MRR@10$\cur$ drops; we use $\gamma = 2$. The
-penalty alone is not enough: without \emph{successor injection}, T-Hit@10$\cur$ falls from \ResThitTime{} to 0.721,
-because the bi-encoder often retrieves only the old version and the new article never reaches the re-ranker.
-
-\paragraph{RQ2: the links decide what is current.}
-Keeping only amends edges, or only replaces / repeals edges, lowers T-MRR@10$\cur$ to \ResTmrrAmends{} and
-\ResTmrrRepl{}: the two families cover different changes and both are needed. The \emph{link structure} of the portal,
-not the text of the articles, tells the system which article is current. (The lower Stale@10 of these variants is not
-a gain: fewer successors means fewer articles marked as stale.)
-
 \begin{figure}[t]
 \centering
-\pgfplotsset{panel/.style={lexstyle, scale only axis, width=3.55cm, height=2.4cm}}
+\pgfplotsset{panel/.style={lexstyle, scale only axis, width=3.15cm, height=2.4cm}}
 \begin{minipage}[t]{0.325\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[panel, width=2.55cm, xmode=log, log basis x=2, xmin=0.4, xmax=10, xtick={0.5,1,2,4,8}, xticklabels={0.5,1,2,4,8},
+\begin{axis}[panel, width=2.3cm, xmode=log, log basis x=2, xmin=0.4, xmax=10, xtick={0.5,1,2,4,8}, xticklabels={0.5,1,2,4,8},
   xlabel={stale penalty $\gamma$}, ylabel={val MRR@10$\cur$}, ymin=0.645, ymax=0.71, ymajorgrids, ytick={0.65,0.67,0.69},
   axis y line*=left, ylabel shift=-3pt, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
 \addplot[cgreen, thick, mark=*, mark size=1.3pt] coordinates {\ResGammaMrr}; \label{pl:gm}
 \end{axis}
-\begin{axis}[panel, width=2.55cm, xmode=log, log basis x=2, xmin=0.4, xmax=10, axis y line*=right, axis x line=none,
+\begin{axis}[panel, width=2.3cm, xmode=log, log basis x=2, xmin=0.4, xmax=10, axis y line*=right, axis x line=none,
   ytick pos=right, yticklabel pos=right, ylabel near ticks, ylabel={Stale@10}, ymin=0, ymax=0.3, ytick={0,0.1,0.2,0.3},
   legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}]
 \addlegendimage{/pgfplots/refstyle=pl:gm}\addlegendentry{MRR@10$\cur$}
@@ -617,12 +607,12 @@ a gain: fewer successors means fewer articles marked as stale.)
 \begin{tikzpicture}
 \begin{axis}[panel, ybar, bar width=7pt, ymin=0, ymax=0.9,
   symbolic x coords={st,tt,tm}, xtick=data,
-  xticklabels={{Stale@10$\downarrow$},{T-MRR$\cur$},{T-Hit@10$\cur$}},
-  ymajorgrids, enlarge x limits=0.25, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}, area legend,
+  xticklabels={{Stale@10\\$\downarrow$},{T-MRR\\@10$\cur$},{T-Hit\\@10$\cur$}}, xticklabel style={align=center},
+  ymajorgrids, enlarge x limits=0.34, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}, area legend,
   nodes near coords, nodes near coords style={font=\tiny}, point meta=explicit symbolic]
 \addplot[fill=cgray, draw=none, nodes near coords style={font=\tiny, anchor=south east, xshift=2pt}] coordinates {(st,\ResStaleNoTime) [\ResStaleNoTime] (tt,\ResTmrrNoTime) [\ResTmrrNoTime] (tm,\ResThitNoTime) [\ResThitNoTime]};
 \addplot[fill=cgreen, draw=none, nodes near coords style={font=\tiny, anchor=south west, xshift=-2pt}] coordinates {(st,\ResStaleTime) [\ResStaleTime] (tt,\ResTmrrTime) [\ResTmrrTime] (tm,\ResThitTime) [\ResThitTime]};
-\legend{no time signals, with time signals}
+\legend{no signals, time signals}
 \end{axis}
 \end{tikzpicture}\\[-0.5mm]
 {\footnotesize (b) Changed questions (test)}
@@ -642,42 +632,24 @@ a gain: fewer successors means fewer articles marked as stale.)
 {\footnotesize (c) Time-travel (\ResNTt{} questions)}
 \end{minipage}
 \caption{\textbf{Validity signals fix outdated answers.} (a) Beyond $\gamma{=}2$ the penalty also hides useful context.
-(b) The \ResNTemporal{} test questions whose gold article was superseded. (c) Hit@10 when each question is asked the day
+(b) The \ResNTemporal{} test questions whose gold article was superseded, without and with time signals. (c) Hit@10 when each question is asked the day
 before its successor took effect (gold: the old article) and on 23/11/2026 (gold: the new one).}
 \label{fig:results}
 \end{figure}
 
-\begin{figure}[t]
-\centering
-\begin{minipage}[t]{0.49\linewidth}\centering
-\begin{tikzpicture}
-\begin{axis}[lexstyle, width=6.1cm, height=3.6cm, xmin=6, xmax=19, ymin=40, ymax=95, xlabel={false notices on stable questions (\%)},
-  ylabel={notice recall, changed (\%)}, ymajorgrids, xmajorgrids, legend style={at={(0.99,0.03)}, anchor=south east,
-  fill=white, fill opacity=0.85, text opacity=1}]
-\addplot[cgray, thick, mark=o, mark size=1.4pt] coordinates {\NoticeNone};
-\addplot[cgreen, thick, mark=*, mark size=1.4pt] coordinates {\NoticeFast};
-\addplot[cpurple, thick, mark=square*, mark size=1.2pt] coordinates {\NoticeThink};
-\node[draw=black, circle, inner sep=2.2pt, thick] at (axis cs:11.7,82.8) {};
-\legend{wording only, + Qwen3-4B check, + check (thinking)}
-\end{axis}
-\end{tikzpicture}\\
-{\footnotesize (a) Change notices: false alarms vs.\ recall (validation)}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\linewidth}\centering
-\begin{tikzpicture}
-\begin{axis}[lexstyle, xbar, width=4.6cm, height=3.6cm, bar width=6pt, xmin=0, xmax=17,
-  ytick=data, symbolic y coords/.expanded={\FmSyms}, yticklabels/.expanded={\FmLabels}, y dir=reverse,
-  xmajorgrids, enlarge y limits=0.1, xlabel={incorrect answers (of \FmWrong)},
-  nodes near coords, nodes near coords style={font=\tiny, anchor=west}, point meta=rawx]
-\addplot[fill=cred!70, draw=none] coordinates {\FmCoords};
-\end{axis}
-\end{tikzpicture}\\
-{\footnotesize (b) Failure modes of time-aware answers (test)}
-\end{minipage}
-\caption{\textbf{Where the system still fails.} (a) Notice rules on validation; points: Jaccard threshold 0.6--1.0,
-circle: chosen. (b) Causes of the \FmWrong{} incorrect answers; the first three had the gold article in context.}
-\label{fig:notice}
-\end{figure}
+\subsection{Ablation studies}
+\label{sec:ablation}
+\paragraph{A moderate penalty is enough.}
+Stale@10 keeps falling as $\gamma$ grows (Figure~\ref{fig:results}a), but beyond $\gamma = 2$ the penalty also hides old
+articles that are still the best evidence for an unchanged clause, and MRR@10$\cur$ drops; we use $\gamma = 2$. The
+penalty alone is not enough: without \emph{successor injection}, T-Hit@10$\cur$ falls from \ResThitTime{} to 0.721,
+because the bi-encoder often retrieves only the old version and the new article never reaches the re-ranker.
+
+\paragraph{RQ2: the links decide what is current.}
+Keeping only amends edges, or only replaces / repeals edges, lowers T-MRR@10$\cur$ to \ResTmrrAmends{} and
+\ResTmrrRepl{}: the two families cover different changes and both are needed. The \emph{link structure} of the portal,
+not the text of the articles, tells the system which article is current. (The lower Stale@10 of these variants is not
+a gain: fewer successors means fewer articles marked as stale.)
 
 \paragraph{Right before and after the change.}
 A static system can only be right once. We ask each of \ResNTt{} changed questions twice: the day before its successor
@@ -688,8 +660,8 @@ questions (static RAG: \ResTtStaticBothPct).
 
 \begin{figure}[t]
 \centering
-\pgfplotsset{ans/.style={lexstyle, ybar=0.6pt, width=6.4cm, height=3.4cm, bar width=6.5pt, ymin=0, ymax=1.42,
-  ytick={0,0.25,0.5,0.75,1}, ymajorgrids, enlarge x limits=0.14, xtick=data,
+\pgfplotsset{ans/.style={lexstyle, ybar=0.6pt, width=6.4cm, height=3.0cm, bar width=6.5pt, ymin=0, ymax=1.62,
+  ytick={0,0.5,1}, ymajorgrids, enlarge x limits=0.14, xtick=data,
   xticklabel style={align=center, font=\scriptsize}, nodes near coords, point meta=rawy,
   nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/.cd, fixed, precision=2, fixed zerofill},
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=3}, area legend}}
@@ -730,6 +702,36 @@ plain, \ResAnsNoneCorrectPct{} without retrieval) and cites current articles mor
 second judge, Qwen3-32B, ranks the settings the same way; the judges agree on \JTwoAgreeCorrect{} of correctness labels
 ($\kappa = \JTwoKappaCorrect$) and \JTwoAgreeFaithful{} of faithfulness labels ($\kappa = \JTwoKappaFaithful$).
 
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[lexstyle, width=6.1cm, height=3.2cm, xmin=6, xmax=19, ymin=40, ymax=95, ytick={40,60,80}, xlabel={false notices on stable questions (\%)},
+  ylabel={recall, changed (\%)}, ymajorgrids, xmajorgrids, legend style={at={(0.5,1.03)}, anchor=south, legend columns=3}]
+\addplot[cgray, thick, mark=o, mark size=1.4pt] coordinates {\NoticeNone};
+\addplot[cgreen, thick, mark=*, mark size=1.4pt] coordinates {\NoticeFast};
+\addplot[cpurple, thick, mark=square*, mark size=1.2pt] coordinates {\NoticeThink};
+\node[draw=black, circle, inner sep=2.2pt, thick] at (axis cs:11.7,82.8) {};
+\legend{wording only, + Qwen3 check, + thinking}
+\end{axis}
+\end{tikzpicture}\\
+{\footnotesize (a) Change notices: false alarms vs.\ recall (validation)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[lexstyle, xbar, width=4.6cm, height=3.2cm, bar width=6pt, xmin=0, xmax=17,
+  ytick=data, symbolic y coords/.expanded={\FmSyms}, yticklabels/.expanded={\FmLabels}, y dir=reverse,
+  xmajorgrids, enlarge y limits=0.1, xlabel={incorrect answers (of \FmWrong)},
+  nodes near coords, nodes near coords style={font=\tiny, anchor=west}, point meta=rawx]
+\addplot[fill=cred!70, draw=none] coordinates {\FmCoords};
+\end{axis}
+\end{tikzpicture}\\
+{\footnotesize (b) Failure modes of time-aware answers (test)}
+\end{minipage}
+\caption{\textbf{Where the system still fails.} (a) Notice rules on validation; points: Jaccard threshold 0.6--1.0,
+circle: chosen. (b) Causes of the \FmWrong{} incorrect answers; the first three had the gold article in context.}
+\label{fig:notice}
+\end{figure}
 
 \paragraph{Fewer false alarms, at a price.}
 Notices reach \ResAnsNoticeRecallPct{} of really changed answers with \ResAnsFalseAlarmPct{} false notices on stable

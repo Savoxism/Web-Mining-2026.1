@@ -1,0 +1,7 @@
+{
+  "name": "lexgraph-vn-slides",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build_slides.mjs" },
+  "dependencies": { "katex": "0.19.1" }
+}

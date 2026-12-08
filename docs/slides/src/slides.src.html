@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexGraph-VN: Temporal Vietnamese Legal Question Answering</title>
+<style>
+/*VENDOR*/
+/* Minimal template: 1600x900 stage, white content slides, dark accent slides */
+:root{--cream:#FFFFFF;--cream2:#F4F4F4;--fg:#F5F5F5;--fg2:#A8A8A8;--ink:#111111;--ink2:#5A5A5A;--gold-d:#B81D24;--bd:#333333;--bl:#DCDCDC;
+--blue:#1D4E89;--red:#B81D24;--green:#1B6B46;--amber:#9A6A10;--card:#FAFAFA;
+--serif:"Source Serif 4",Georgia,serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#191919;overflow:hidden;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:var(--cream);color:var(--ink);padding:84px 96px 74px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.slide.dark{background:#111111;color:var(--fg)}
+.slide.dark:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:80px 80px;opacity:.35;pointer-events:none}
+.slide>*{position:relative}
+.chrome,.foot{position:absolute!important;left:96px;right:96px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:16px;letter-spacing:.04em;color:var(--ink2)}
+.chrome{top:28px;padding-bottom:12px;border-bottom:2px solid #111111;color:#111111;font-weight:500}
+.foot{bottom:24px;padding-top:12px;border-top:1px solid #D4D4D4}
+.dark .chrome{border-bottom:1px solid #333333;color:#A8A8A8}
+.dark .foot{border-color:#333333;color:#A8A8A8}
+h1{font:700 104px/1.02 var(--serif);letter-spacing:-.025em;margin:0}
+h2{font:700 42px/1.16 var(--serif);letter-spacing:-.015em;margin:14px 0 18px;text-wrap:balance}
+.dark h2{font-size:66px;line-height:1.12;margin:0}
+h1 em,h2 em{font-style:normal;color:#B81D24}
+.dark h1 em,.dark h2 em,.dark em{font-style:normal;color:#FF5A52}
+.rule{width:68px;height:4px;background:#B81D24;margin:0 0 28px}
+.kick{font:500 18px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#FF5A52;margin:0 0 20px}
+p,li,td,th{font-size:25px;line-height:1.42}
+p{margin:0 0 14px}
+ul{margin:0;padding:0;list-style:none}ul li{position:relative;padding-left:38px;margin-bottom:12px}
+ul li:before{content:"—";position:absolute;left:0;color:#B81D24;font-family:var(--mono);font-size:22px;font-weight:700}
+.tight li{font-size:23px;margin-bottom:10px}
+b{font-weight:650}
+.r{color:var(--red)}.b{color:var(--blue)}.g{color:var(--green)}.m{color:var(--ink2)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.cols{display:grid;gap:56px;align-items:center}
+.top{align-items:start}
+.c11{grid-template-columns:1fr 1fr}.c64{grid-template-columns:1.3fr 1fr}.c46{grid-template-columns:1fr 1.25fr}
+.lab{font:600 25px/1.3 var(--serif);color:var(--gold-d);margin:0 0 12px}
+.note{font-size:19px;line-height:1.4;color:var(--ink2);margin:14px 0 0}
+.card{background:#FAFAFA;border:1px solid #DCDCDC;border-radius:3px;padding:20px 24px}
+.eq{background:#F8F8F8;border:1px solid #D8D8D8;border-left:4px solid #111111;border-radius:3px;font-size:28px;padding:8px 20px;margin:6px 0 20px}
+.eq .katex-display{margin:10px 0}.katex{font-size:1.06em}
+.say{border-top:1px solid var(--bl);padding-top:16px;margin:24px 0 0;font-size:26px}
+table{border-collapse:collapse;width:100%}
+th{font:600 24px/1.3 var(--serif);text-align:left;border-bottom:2px solid var(--ink);padding:8px 14px}
+td{padding:10px 14px;border-bottom:1px solid var(--bl);vertical-align:top}
+tr.hl td{background:#FCECEE;border-top:2px solid #B81D24;border-bottom:2px solid #B81D24}
+table.sm td{font-size:22px;padding:9px 12px}table.sm th{font-size:22px;padding:8px 12px}
+table.res{font-variant-numeric:tabular-nums;border-top:2px solid var(--ink)}
+table.res th,table.res td{font-size:23px;text-align:center;padding:10px 10px;white-space:nowrap;vertical-align:middle;line-height:1.3}
+table.res th{border-bottom:1.5px solid var(--ink)}
+table.res th:first-child,table.res td:first-child{text-align:left;padding-left:8px}
+table.res tr.sub td{background:var(--cream2);font-size:20px;color:var(--ink2)}
+table.res .na{color:#9A9A9A}
+table.kv td{font-size:22px;padding:11px 12px;vertical-align:middle}
+table.kv td.n{font:600 34px/1 var(--serif);color:#B81D24;white-space:nowrap;width:1%;padding-left:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:56px}
+.stats>div{border-top:1px solid var(--bd);padding-top:26px}
+.num{font:600 104px/1 var(--serif);letter-spacing:-.02em;color:#FF5A52;margin-bottom:20px}
+.stats p{font-size:25px;color:var(--fg)}
+.contrib>div{display:grid;grid-template-columns:56px 1fr;padding:14px 0;border-top:1px solid var(--bl)}
+.contrib>div:last-child{border-bottom:1px solid var(--bl)}
+.contrib .n{font:600 40px/1 var(--serif);color:#B81D24}
+.contrib p{margin:0;font-size:23px}
+.lead{font-size:32px;line-height:1.45;color:var(--fg2);max-width:1150px;margin:32px 0 0}
+.q{font:italic 400 27px/1.4 var(--sans);color:var(--ink);border-left:4px solid #B81D24;padding:4px 0 4px 20px;margin:0 0 22px}
+.dark .q{color:var(--fg);font-size:30px}
+/* numbered process steps */
+.flow{display:flex;flex-direction:column;gap:14px}
+.fstep{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;background:#FAFAFA;border:1px solid #DCDCDC;border-radius:3px;padding:12px 18px}
+.fstep .n{font:600 34px/1 var(--serif);color:#B81D24;text-align:center}
+.fstep b{display:block;font-size:24px}.fstep span{font-size:21px;color:var(--ink2)}
+/* big-number rows on white slides */
+.kpis>div{display:grid;grid-template-columns:var(--kw,230px) 1fr;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--bl)}
+.kpis>div:last-child{border-bottom:1px solid var(--bl)}
+.kpis .k{font:600 60px/1 var(--serif);color:#B81D24;letter-spacing:-.02em}
+.kpis p{margin:0;font-size:23px}
+/* horizontal bars */
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:250px 1fr 100px;gap:14px;align-items:center;font-size:22px;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:24px;background:#111111;border-radius:2px;min-width:3px}
+.bar i.r{background:#B81D24}
+.bar span:last-child{text-align:right;color:var(--ink2)}
+/* document chain */
+.chain{display:flex;align-items:center;gap:18px;margin:0 0 30px}
+.doc{border:1px solid #DCDCDC;border-top:4px solid #9A9A9A;background:#FAFAFA;border-radius:3px;padding:12px 18px;font-size:23px;font-weight:600}
+.doc small{display:block;font-size:19px;font-weight:400;color:var(--ink2)}
+.doc.old{border-top-color:#B8860B}.doc.new{border-top-color:var(--green)}
+.arrow{font:500 19px/1.3 var(--mono);color:var(--ink2);white-space:nowrap}
+.del{background:#FCECEE;color:#B81D24;text-decoration:line-through;padding:0 6px}
+.ins{background:#E6F2EA;color:var(--green);padding:0 6px}
+/* pipeline rows */
+.pipe{display:flex;align-items:stretch;gap:10px;margin:0 0 22px}
+.pipe .st{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.25;background:#FAFAFA;border:1px solid #DCDCDC;border-top:4px solid #111111;border-radius:3px;padding:10px 10px}
+.pipe.on .st{border-top-color:#B81D24}
+.pipe .ar{align-self:center;color:var(--ink2);font-size:22px}
+.plab{font:500 17px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:0 0 10px}
+/* date cards */
+.dates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:26px}
+.dates .card{padding:16px 22px}
+.dates .d{font:500 17px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:0 0 6px}
+.dates .v{font:600 48px/1.1 var(--serif);color:#111111;margin:0 0 6px}
+.dates .card.now{border-color:#B81D24;background:#FCECEE}.dates .card.now .v{color:#B81D24}
+.dates p.s{font-size:20px;color:var(--ink2);margin:0}
+.stack{display:flex;height:40px;border-radius:2px;overflow:hidden;font-size:18px;color:#fff;margin:6px 0 4px}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#B81D24;z-index:5}
+@media print{
+ @page{size:1600px 900px;margin:0}
+ html,body{overflow:visible;height:auto;background:none}
+ #stage{position:static;transform:none!important;width:auto;height:auto}
+ .slide{display:flex!important;position:relative;inset:auto;width:1600px;height:900px;break-after:page;break-inside:avoid;overflow:hidden}
+ #bar{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 Cover -->
+<section class="slide dark cover" data-s="">
+ <div class="body" style="justify-content:flex-end;padding-bottom:10px">
+  <p class="kick">IT4868E Web Mining · Capstone project · Group 06</p><div class="rule"></div>
+  <h1>LexGraph-<em>VN</em></h1>
+  <p style="font:400 50px/1.2 var(--serif);margin:22px 0 0">Temporal question answering for Vietnamese law</p>
+  <p class="lead" style="color:var(--fg);font-size:30px">Nguyễn Phú An · Phạm Chí Bằng · Nguyễn Thanh Lâm · Kiều Sơn Tùng</p>
+  <p style="color:var(--fg2);font-size:23px;margin:10px 0 0">Supervisor: Nguyen Kiem Hieu · School of ICT, Hanoi University of Science and Technology</p>
+ </div>
+</section>
+
+<!-- 2 Motivation -->
+<section class="slide dark" data-s="1. Introduction">
+ <div class="body"><div class="rule"></div><h2>Correct article, <em>wrong answer</em></h2>
+  <p class="q" style="margin-top:34px">"How much is the fine for running a red light on a motorbike?" The rule changed in 2022 and again in 2025.</p>
+  <div class="stats" style="margin-top:30px">
+   <div><div class="num">31.3%</div><p>of the QA passages we linked to the legal portal come from documents <b>no longer in force</b></p></div>
+   <div><div class="num">32.6%</div><p>come from documents that are <b>partly expired</b></p></div>
+   <div><div class="num">0.06</div><p>Hit@10 of a static retriever after the law changed (0.92 before)</p></div>
+  </div>
+  <p style="color:var(--fg2);font-size:22px;margin:26px 0 0">Standard metrics still count a repealed article as a hit.</p>
+ </div>
+</section>
+
+<!-- 3 Problem, approach, related work -->
+<section class="slide" data-s="1. Introduction">
+ <h2>Answer under the law <em>in force</em> at question time</h2>
+ <div class="body cols c11 top" style="justify-content:start;padding-top:18px">
+  <div>
+   <p style="font-size:24px"><b>Input:</b> a question $q$ and a date $t_q$. <b>Output:</b> the articles in force at $t_q$, a cited answer, and a notice if the rule changed.</p>
+   <div class="contrib">
+    <div><span class="n">1</span><p><b>Web crawling:</b> collect the legal portal politely and keep it up to date.</p></div>
+    <div><span class="n">2</span><p><b>Content mining:</b> turn each page into articles; extract references and amendments.</p></div>
+    <div><span class="n">3</span><p><b>Structure mining:</b> the link graph tells which law is still valid.</p></div>
+    <div><span class="n">4</span><p><b>Retrieval and ranking:</b> rank by meaning <i>and</i> by validity at $t_q$.</p></div>
+   </div>
+  </div>
+  <div>
+   <p class="lab">Related work</p>
+   <table class="sm">
+    <tr><th style="width:52%">Line of work</th><th>Limitation</th></tr>
+    <tr><td><b>RAG</b>; dense retrievers DPR, BGE-M3</td><td>Treat the corpus as static</td></tr>
+    <tr><td><b>Vietnamese legal retrieval</b> (Le et al., 2025; Son et al., 2024)</td><td>Rank by meaning only</td></tr>
+    <tr><td><b>Legal IR</b>: COLIEE</td><td>Statutes are fixed</td></tr>
+    <tr><td><b>Time-sensitive QA</b>: TimeQA, SituatedQA, StreamingQA</td><td>Open-domain text, not law</td></tr>
+    <tr class="hl"><td><b>LexGraph-VN (ours)</b></td><td>Validity mined from portal links and amending documents</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- 4 Data -->
+<section class="slide" data-s="2. Data and crawling">
+ <h2>Two sources: a QA dataset and the <em>national legal portal</em></h2>
+ <div class="body">
+  <div class="cols c11 top">
+   <div class="card">
+    <p class="lab">Legal QA pairs</p>
+    <ul class="tight">
+     <li><b>132,424</b> question–article pairs: <b>119,007</b> questions, <b>68,663</b> passages</li>
+     <li>10.1% of questions have two or more gold articles</li>
+     <li>Questions: 20.3 words; passages: 220 words on average (p99 = 844)</li>
+     <li>Split v2 grouped by question text: 95,231 / 11,891 / 11,885, no duplicates across splits</li>
+    </ul>
+   </div>
+   <div class="card">
+    <p class="lab">National legal portal (vbpl.vn)</p>
+    <ul class="tight">
+     <li>Public CC BY 4.0 crawl: <b>171,556</b> documents with metadata, HTML and <b>1,033,255</b> relation records</li>
+     <li>We keep <b>148,282</b> normative documents (no consolidated texts or translations)</li>
+     <li>Plus our own crawl of documents published since that snapshot (next slide)</li>
+    </ul>
+   </div>
+  </div>
+  <p class="say">Linking the two: <b class="r">64.7%</b> of 44,408 QA passages are matched to their source article on the portal, so each linked passage gets a validity status.</p>
+ </div>
+</section>
+
+<!-- 5 Crawler -->
+<section class="slide" data-s="2. Data and crawling">
+ <h2>A polite, <em>incremental</em> crawler (vbpl.vn, November 2026)</h2>
+ <div class="body cols c11">
+  <div class="flow">
+   <div class="fstep"><span class="n">1</span><div><b>Read the sitemap</b><span>every page and its last-modified date</span></div></div>
+   <div class="fstep"><span class="n">2</span><div><b>Select</b><span>only new or changed document pages</span></div></div>
+   <div class="fstep"><span class="n">3</span><div><b>Fetch politely</b><span>robots.txt, at least 1 s apart, cached</span></div></div>
+   <div class="fstep"><span class="n">4</span><div><b>Parse the page</b><span>number, title, type, dates, validity status</span></div></div>
+   <div class="fstep"><span class="n">5</span><div><b>Update the graph</b><span>add new links; close replaced documents</span></div></div>
+  </div>
+  <div>
+   <div class="kpis">
+    <div><span class="k">978</span><p>pages parsed (1,087 requests), <b>0</b> blocked</p></div>
+    <div><span class="k">≥ 97.8%</span><p>parser accuracy on number, title, type and dates</p></div>
+    <div><span class="k">367</span><p>old documents closed by 645 new ones</p></div>
+   </div>
+   <p class="note">Link lists sit behind the portal's API, which robots.txt forbids, so we read <b>typed links</b> from the text ("Căn cứ", "thay thế", "bãi bỏ"): precision 0.76, recall 0.83.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 6 Link graph + text mining -->
+<section class="slide" data-s="3. Web mining">
+ <h2>Links between documents tell us <em>what is still valid</em></h2>
+ <div class="body cols c11">
+  <div>
+   <p class="lab">Six link types: 894,057 links between 148,282 documents</p>
+   <div class="bars">
+    <div class="bar"><span>based on</span><i style="width:100%"></i><span>663,907</span></div>
+    <div class="bar"><span>repeals</span><i class="r" style="width:10.3%"></i><span>68,429</span></div>
+    <div class="bar"><span>cites</span><i style="width:9.9%"></i><span>65,586</span></div>
+    <div class="bar"><span>guides</span><i style="width:6.3%"></i><span>41,641</span></div>
+    <div class="bar"><span>replaces</span><i class="r" style="width:5.5%"></i><span>36,829</span></div>
+    <div class="bar"><span>amends</span><i class="r" style="width:2.7%"></i><span>17,665</span></div>
+   </div>
+   <p class="note"><b class="r">Red:</b> links that change validity; 6,557 repeals are partial. Only <i>other</i> documents' links say an article was replaced. PageRank puts Constitutions first; Louvain finds 150 legal domains.</p>
+  </div>
+  <div>
+   <p class="lab">Reading the text</p>
+   <table class="kv">
+    <tr><td class="n">89.4%</td><td>of 105,307 "Article X of Decree Y" references resolve to an article</td></tr>
+    <tr><td class="n">215,672</td><td>extracted references the portal does not list</td></tr>
+    <tr><td class="n">64.7%</td><td>of 44,408 QA passages linked to their source article</td></tr>
+   </table>
+   <p class="note" style="margin-top:22px">Validity of the linked passages today:</p>
+   <div class="stack">
+    <div style="width:35.9%;background:var(--green)">in force 35.9%</div>
+    <div style="width:32.6%;background:#B8860B">partly expired 32.6%</div>
+    <div style="width:31.5%;background:#B81D24">expired 31.3%</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 Versions + diffs -->
+<section class="slide" data-s="3. Web mining">
+ <h2>Which version is in force, and <em>what exactly changed</em>?</h2>
+ <div class="body">
+  <div class="chain">
+   <div class="doc old">Decree 100/2019, Art. 6<small>in force 01/01/2020</small></div><span class="arrow">amended by →</span>
+   <div class="doc old">Decree 123/2021<small>in force 01/01/2022</small></div><span class="arrow">replaced by →</span>
+   <div class="doc new">Decree 168/2024, Art. 7<small>in force 01/01/2025</small></div>
+  </div>
+  <div class="cols c11 top">
+   <div>
+    <p class="lab">Version alignment: old article → successor</p>
+    <ul class="tight">
+     <li><b>Candidates:</b> articles of documents that amend, replace or repeal the old one (up to 2 hops).</li>
+     <li><b>Classifier:</b> gradient boosting on similarity, cross-encoder score, word overlap and link type; 2,359 pairs labelled by an LLM judge; one successor per article.</li>
+     <li><b>7,465</b> of 75,797 pairs matched, precision <b>0.88</b>; 9,362 QA passages get a successor, added to the index by clause.</li>
+    </ul>
+   </div>
+   <div>
+    <p class="lab">A "git diff" for laws</p>
+    <p class="q" style="font-size:23px;font-style:normal;margin-bottom:14px">"Sửa đổi điểm a khoản 3 Điều 6 như sau: …"<br><span class="m" style="font-size:20px">(Amend point a, clause 3, Article 6 as follows: …)</span></p>
+    <ul class="tight">
+     <li>Parsed into (operation, article, clause, point, new text): <b>38,344</b> operations from <b>6,117</b> documents; target article found for 67.7%.</li>
+     <li>Each operation is aligned with the old clause, giving a word-level diff: <span class="del">800,000 to 1,000,000 VND</span> <span class="ins">4,000,000 to 6,000,000 VND</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 Pipeline + time-aware re-ranking -->
+<section class="slide" data-s="4. Question answering">
+ <h2>Pipeline with <em>time-aware re-ranking</em></h2>
+ <div class="body">
+  <p class="plab">Offline: web mining</p>
+  <div class="pipe"><span class="st">Crawl vbpl.vn</span><span class="ar">→</span><span class="st">Articles, references, amendments</span><span class="ar">→</span><span class="st">Link graph → validity intervals</span><span class="ar">→</span><span class="st">Version alignment</span><span class="ar">→</span><span class="st">Index: QA passages + successors</span></div>
+  <p class="plab">Online: question answering, on our own 2×H200 server</p>
+  <div class="pipe on"><span class="st">Query normalisation</span><span class="ar">→</span><span class="st">BGE-M3 (fine-tuned), top 100</span><span class="ar">→</span><span class="st">Inject successors of stale candidates</span><span class="ar">→</span><span class="st">Reranker (fine-tuned), top 30</span><span class="ar">→</span><span class="st"><span>Stale penalty at $t_q$</span></span><span class="ar">→</span><span class="st">Qwen3-4B answer</span></div>
+  <div class="eq">$$s(q,d) = \underbrace{s_{\mathrm{CE}}(q,d)}_{\text{semantic}} \;-\; \gamma\,\underbrace{\mathbf{1}\!\left[d \text{ not in force at } t_q\right]}_{\text{stale penalty}}, \qquad \gamma = 2$$</div>
+  <div class="cols c11 top" style="gap:48px">
+   <ul class="tight">
+    <li><b>Successor injection:</b> the current version is found even when the retriever sees only the old one.</li>
+    <li><b>Query normalisation:</b> everyday wording → legal wording ("run a red light" → "fail to obey traffic light signals").</li>
+   </ul>
+   <ul class="tight">
+    <li>$\gamma$ tuned on validation by MRR@10 against the <b>current</b> gold.</li>
+    <li>New metric <b>Stale@k</b>: share of the top $k$ not in force at $t_q$.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 9 Answers + notices -->
+<section class="slide" data-s="4. Question answering">
+ <h2>Grounded answers, <em>verified</em> change notices</h2>
+ <div class="body cols c11">
+  <ul>
+   <li><b>Context:</b> clauses in force, plus the old version of a changed article.</li>
+   <li><b>Rules:</b> answer only from these articles, cite [k], refuse without evidence.</li>
+   <li><b>Notice</b> only from a <b>verified change</b>: the clause differs (amount, or Jaccard &lt; 0.85) and Qwen3-4B confirms the answer changes.</li>
+   <li>Unsupported notices are removed, missing ones added.</li>
+  </ul>
+  <div>
+   <p class="lab">Notice gate on validation</p>
+   <table class="res">
+    <tr><th>Gate</th><th>False notices ↓</th><th>Recall ↑</th></tr>
+    <tr><td>Wording only</td><td>14.0%</td><td>88.5%</td></tr>
+    <tr class="hl"><td><b>+ Qwen3 check (ours)</b></td><td><b>11.7%</b></td><td><b>82.8%</b></td></tr>
+    <tr><td>+ with thinking</td><td>8.3%</td><td>59.8%</td></tr>
+   </table>
+   <p class="note">300 stable and 150 changed questions. Recall is capped near 0.90: 10% of changed questions have no candidate fact.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 10 Retrieval -->
+<section class="slide" data-s="5. Results">
+ <h2>Dense beats lexical; fine-tuning lifts MRR@10 <em>0.624 → 0.704</em></h2>
+ <div class="body cols c64">
+  <div>
+   <table class="res">
+    <tr><th>MRR@10 (11,885 test questions)</th><th>QA corpus</th><th>System</th></tr>
+    <tr><td>BM25</td><td>0.491</td><td class="na">–</td></tr>
+    <tr><td>vi-bi-encoder</td><td>0.557</td><td class="na">–</td></tr>
+    <tr><td>BGE-M3</td><td>0.608</td><td>0.539</td></tr>
+    <tr><td>+ Reranker</td><td class="na">–</td><td>0.624</td></tr>
+    <tr><td>BGE-M3, fine-tuned</td><td>0.725</td><td>0.650</td></tr>
+    <tr class="hl"><td><b>+ Reranker, fine-tuned (ours)</b></td><td class="na">–</td><td><b>0.704</b></td></tr>
+   </table>
+   <p class="note">QA corpus: 68,663 passages. System: 185,216 chunks including successor articles (harder).</p>
+  </div>
+  <div>
+   <p class="lab">Fine-tuning (2×H200, one epoch)</p>
+   <ul class="tight">
+    <li><b>Semi-hard negatives</b> from the top 100, skipping near-duplicates of the answer.</li>
+    <li><b>BGE-M3:</b> multiple-negatives ranking loss, 105,899 pairs, about 25 min.</li>
+    <li><b>Reranker:</b> binary cross-entropy, 7 negatives from the fine-tuned BGE-M3, 445,296 pairs, about 30 min.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- 11 Ablations -->
+<section class="slide" data-s="5. Results">
+ <h2>Validity signals <em>halve</em> outdated results</h2>
+ <div class="body">
+  <table class="res">
+   <tr><th>System (test, law as of 23/11/2026)</th><th>Stale@10 ↓</th><th>MRR@10<sub>cur</sub></th><th>MRR@10<sub>cur</sub>, changed</th></tr>
+   <tr><td>No time signals</td><td>0.234</td><td>0.667</td><td>0.377</td></tr>
+   <tr class="hl"><td><b>Ours: penalty + successor injection</b></td><td><b>0.125</b></td><td><b>0.681</b></td><td><b>0.486</b></td></tr>
+   <tr><td>Penalty only</td><td>0.127</td><td>0.681</td><td>0.481</td></tr>
+   <tr><td>Ours, amends links only</td><td>0.117</td><td>0.677</td><td>0.468</td></tr>
+   <tr><td>Ours, replaces / repeals links only</td><td>0.119</td><td>0.678</td><td>0.472</td></tr>
+  </table>
+  <p class="note">"cur": graded against the <b>current law</b> (an outdated gold passage is replaced by its successor). "Changed": the 1,913 questions whose gold article was superseded.</p>
+  <p class="say">Both link families are needed; PageRank added nothing. Against the original gold, MRR@10 dips 0.704 → 0.671, because that gold rewards the outdated article.</p>
+ </div>
+</section>
+
+<!-- 12 One question, three dates (demo + time-travel benchmark) -->
+<section class="slide" data-s="5. Results">
+ <h2>One question, three dates: static RAG is right <em>only once</em></h2>
+ <div class="body">
+  <p class="q">"How much is the fine for running a red light on a motorbike?" (live demo output)</p>
+  <div class="dates">
+   <div class="card"><p class="d">Asked 01/06/2021</p><p class="v">0.6–1M VND</p><p class="s">Decree 100/2019, Art. 6, clause 4, point e</p></div>
+   <div class="card"><p class="d">Asked 01/06/2023</p><p class="v">0.8–1M VND</p><p class="s">Decree 123/2021 changed the amount from 01/01/2022</p></div>
+   <div class="card now"><p class="d">Asked 23/11/2026</p><p class="v">4–6M VND</p><p class="s">Decree 168/2024, Art. 7, with a "rule changed on 01/01/2025" note</p></div>
+  </div>
+  <div class="cols c64">
+   <table class="res">
+    <tr><th>Hit@10, 1,752 questions</th><th>Before</th><th>After</th><th>Both dates</th></tr>
+    <tr><td>Static RAG</td><td>0.917</td><td>0.060</td><td>0.059</td></tr>
+    <tr><td>No time signals</td><td>0.849</td><td>0.620</td><td>0.583</td></tr>
+    <tr class="hl"><td><b>LexGraph-VN</b></td><td>0.873</td><td><b>0.679</b></td><td><b>0.651</b></td></tr>
+   </table>
+   <p class="note" style="margin:0">Each question is asked the day before its law changed and on 23/11/2026. Stale@10 after the change: static RAG 0.487, LexGraph-VN <b>0.213</b>. A stable rule ("How many days of annual leave?") keeps its answer, with no note.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 13 Answers -->
+<section class="slide" data-s="5. Results">
+ <h2>Grounded, <em>time-aware</em> answers</h2>
+ <div class="body cols c11">
+  <div>
+   <table class="res">
+    <tr><th>Share correct</th><th>gpt-oss-120b</th><th>Qwen3-32B</th></tr>
+    <tr><td>No retrieval</td><td>0.12</td><td>0.17</td></tr>
+    <tr><td>Plain RAG</td><td>0.64</td><td>0.65</td></tr>
+    <tr class="hl"><td><b>Ours</b></td><td><b>0.69</b></td><td><b>0.77</b></td></tr>
+    <tr class="sub"><td>Changed questions: plain → ours</td><td>0.58 → <b>0.66</b></td><td>0.54 → <b>0.80</b></td></tr>
+   </table>
+   <p class="note">Qwen3-4B answers on 100 stable, 50 changed and 20 out-of-scope test questions, graded by two LLM judges (79% agreement, κ = 0.58).</p>
+  </div>
+  <div class="kpis" style="--kw:160px">
+   <div><span class="k">0.73</span><p>of changed answers get a notice</p></div>
+   <div><span class="k">0.13</span><p>false notices on stable questions</p></div>
+   <div><span class="k">95%</span><p>of out-of-scope questions refused</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 Error analysis -->
+<section class="slide" data-s="5. Results">
+ <h2>Retrieval is rarely the problem; <em>reading the clause</em> is</h2>
+ <div class="body cols c11">
+  <div>
+   <p class="lab">Cause of each incorrect answer (46 of 150)</p>
+   <div class="bars">
+    <div class="bar"><span>wrong clause / number</span><i style="width:100%"></i><span>14</span></div>
+    <div class="bar"><span>incomplete rule</span><i style="width:78.6%"></i><span>11</span></div>
+    <div class="bar"><span>unsupported claim</span><i style="width:57.1%"></i><span>8</span></div>
+    <div class="bar"><span>retrieval miss</span><i class="r" style="width:50%"></i><span>7</span></div>
+    <div class="bar"><span>outdated source</span><i class="r" style="width:21.4%"></i><span>3</span></div>
+    <div class="bar"><span>wrong refusal</span><i class="r" style="width:21.4%"></i><span>3</span></div>
+   </div>
+  </div>
+  <ul>
+   <li><b>33 of 46</b> errors have the right article in context: the 4B model misreads the clause or amount, or adds content.</li>
+   <li>Only <b>7</b> retrieval misses and <b>3</b> outdated sources.</li>
+   <li><b>7</b> missed notices: the old article was not retrieved.</li>
+   <li>Next: a stronger reader and clause-level citation checks.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- 15 Conclusion -->
+<section class="slide" data-s="6. Conclusion">
+ <h2>Conclusion</h2>
+ <div class="body cols c11 top" style="justify-content:start;padding-top:10px">
+  <div>
+   <p class="lab">Takeaways</p>
+   <ul class="tight">
+    <li><b>Validity matters:</b> 31% of linked gold passages are outdated; validity signals halve outdated results (Stale@10 0.234 → 0.125).</li>
+    <li><b>Links, not centrality:</b> amends, replaces and repeals edges tell which article is current; PageRank did not help ranking.</li>
+    <li><b>Fine-tuning pays off:</b> re-ranked MRR@10 0.624 → 0.704 on test.</li>
+    <li><b>The 4B reader is the bottleneck</b>, not retrieval.</li>
+   </ul>
+  </div>
+  <div>
+   <p class="lab">Next steps</p>
+   <ul class="tight">
+    <li>Old versions as hard negatives (temporal contrastive training).</li>
+    <li>Higher recall of version alignment.</li>
+    <li>Claim-level citation checking against the cited clause.</li>
+    <li>Multi-hop Law → Decree → Circular answers; a user study.</li>
+   </ul>
+  </div>
+ </div>
+ <div style="border-top:1px solid var(--bl);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline">
+  <p style="font:700 40px/1.2 var(--serif);margin:0">Thank you. <em style="font-style:normal;color:#B81D24">Questions?</em></p>
+  <p style="font:500 20px/1.3 var(--mono);color:var(--ink2);margin:0">github.com/Savoxism/Web-Mining-2026.1</p>
+ </div>
+</section>
+
+</div>
+<div id="bar"></div>
+<script>
+const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');let i=0;
+S.forEach((s,k)=>{if(k)s.insertAdjacentHTML('beforeend',`<div class="chrome"><span>${s.dataset.s}</span><span>LexGraph-VN · Group 06</span></div><div class="foot"><span></span><span>${k+1} / ${S.length}</span></div>`)});
+function go(k,h=true){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle('on',j==i));document.getElementById('bar').style.width=(i+1)/S.length*100+'%';if(h)history.replaceState(null,'','#'+(i+1))}
+function fit(){const z=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${z}) translate(-50%,-50%)`}
+addEventListener('resize',fit);addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1,false));
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(i-1)}
+ else if(k=='Home')go(0);else if(k=='End')go(S.length-1);
+ else if(k=='f'||k=='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+stage.addEventListener('click',e=>{if(String(getSelection()))return;go(i+(e.clientX<innerWidth/3?-1:1))});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
